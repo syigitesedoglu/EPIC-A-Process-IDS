@@ -16,4 +16,5 @@ Or set the environment variable:
 set EPIC_A_DATA=C:\path\to\EPIC_Attack_Datasets
 ```
 
-Dataset reference: Tan et al., SmartGridComm 2024 (EPIC A labeled MITM process attacks).
+Dataset: [smartgridadsc/EPIC_Attack_Datasets](https://github.com/smartgridadsc/EPIC_Attack_Datasets)  
+Paper: [Tan et al., SmartGridComm 2024](https://doi.org/10.1109/SmartGridComm60555.2024.10738043)

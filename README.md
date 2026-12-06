@@ -66,7 +66,7 @@ data/                   # place EPIC Attack Datasets here (not shipped)
 
 ## Data (required to re-run)
 
-This repo does **not** redistribute the EPIC Attack Datasets. Obtain the public EPIC A release (Tan et al., SmartGridComm 2024) and place it at:
+This repo does **not** redistribute the EPIC Attack Datasets. Obtain the public EPIC A release ([Tan et al., SmartGridComm 2024](https://doi.org/10.1109/SmartGridComm60555.2024.10738043); dataset: [smartgridadsc/EPIC_Attack_Datasets](https://github.com/smartgridadsc/EPIC_Attack_Datasets)) and place it at:
 
 ```text
 data/EPIC_Attack_Datasets/
@@ -126,7 +126,7 @@ The **frozen** folder records the exact protocol and hashes used for the reporte
 
 ## Related work / dataset credit
 
-- Tan et al., EPIC A labeled MITM attacks (SmartGridComm 2024).
+- [Tan et al., SmartGridComm 2024](https://doi.org/10.1109/SmartGridComm60555.2024.10738043) — EPIC A labeled MITM attacks; data: [github.com/smartgridadsc/EPIC_Attack_Datasets](https://github.com/smartgridadsc/EPIC_Attack_Datasets).
 - EPIC testbed literature (iTrust / SUTD and follow-on studies).
 - Classical baselines compared under random vs run-aware splits (Mei-style notebooks context discussed in the paper).
 
