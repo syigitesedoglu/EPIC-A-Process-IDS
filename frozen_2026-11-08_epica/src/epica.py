@@ -15,7 +15,7 @@ RUN_FILES = EXTERNAL / "EPICA_Dataset"
 CLASSES = ["Normal", "FDIA", "TDA"]
 MEASURES = ["TotW", "TotVar", "A.phsA", "Phv.neut.ang"]
 FEATURES = MEASURES + ["modbus_speed", "scada_q2c_sync_activated", "q2c_in_sync", "gen1_p_negative", "gen2_p_negative"]
-# locked final: the runs PowerBERT (Tan et al. notebooks) tested on; FDIA2_4 stands in for FDIA2_5, which is not in the raw file
+# locked final runs (aligned with the publicly reported PowerBERT-style test runs); FDIA2_4 stands in for FDIA2_5, which is not in the raw file
 FINAL_RUNS = ["FDIA1_4", "FDIA2_4", "TDA1_5", "FDIA3_5", "FDIA4_x17524", "FDIA4_5", "TDA2_4"]
 N_FOLDS = 4
 FOLD_SEED = 2030

@@ -36,7 +36,7 @@ BASELINES = {
            {"n_estimators": [50, 100, 200], "max_depth": [None, 10, 20], "min_samples_split": [2, 5, 10],
             "min_samples_leaf": [1, 2, 4]}),
 }
-# PowerBERT, as printed in Tan et al.'s notebook (FDIA/TDA labels): attack-class precision, recall and their 'f1' = (P+R)/2
+# Publicly reported PowerBERT-style scores (FDIA/TDA labels): attack-class precision, recall and their 'f1' = (P+R)/2
 POWERBERT = {"FDIA1": (0.862, 0.540), "FDIA2": (1.000, 0.110), "TDA1": (1.000, 0.981), "FDIA3": (1.000, 0.973),
              "FDIA4": (1.000, 0.966), "TDA2": (0.966, 0.570)}
 df = load()

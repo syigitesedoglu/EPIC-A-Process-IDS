@@ -8,16 +8,15 @@ Replication code and paper materials for the EPIC A study presented at **MEETCON
 
 ## Why this repository exists
 
-EPIC A is a public, labeled process dataset. Alongside it, notebook baselines such as the Mei-style classical models and the PowerBERT materials linked to Tan et al. already give the community helpful starting points. Different studies may use different splits or score definitions, so it can be hard to compare results side by side.
+EPIC A is a public, labeled process dataset (Tan et al., SmartGridComm 2024). Separately, public notebook baselines such as Mei-style classical models and reported PowerBERT-style scores already give helpful starting points. Different studies may use different splits or score definitions, so it can be hard to compare results side by side.
 
 This repository adds one more open reference under a single **run-aware, locked** protocol with **true macro F1**:
 
 - see the exact method and the locked final numbers
 - reuse the protocol in follow-on work
-- cite it when you compare against a process-only EPIC A baseline
 - spot gaps (for example FDIA1 / TDA2) or try stronger detectors — and improve on them
 
-In short: we hope this locked process-level baseline makes EPIC A a little easier to build on and to cite.
+In short: we hope this locked process-level baseline makes EPIC A a little easier to build on.
 
 ---
 
@@ -148,7 +147,7 @@ Design choices (features, model settings, which runs are final) were fixed on th
 ## Related work / dataset credit
 
 - [Tan et al., SmartGridComm 2024](https://doi.org/10.1109/SmartGridComm60555.2024.10738043) — EPIC A labeled MITM attacks; data: [github.com/smartgridadsc/EPIC_Attack_Datasets](https://github.com/smartgridadsc/EPIC_Attack_Datasets).
-- Mei-style classical notebooks and PowerBERT-reported scores — valuable public touchstones; we re-compare under one locked, run-aware split and true macro F1 (see figures under `docs/figures/`).
+- Mei-style classical notebooks and publicly reported PowerBERT-style scores — useful touchstones; we place our comparison under one locked, run-aware split and true macro F1 (see `docs/figures/`). PowerBERT itself is a separate line of work from the Tan et al. dataset paper.
 - EPIC testbed literature (iTrust / SUTD and follow-on studies).
 
 ---
