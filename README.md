@@ -2,7 +2,7 @@
 
 **Temporal Context, Consistency Evidence, and a Locked Evaluation**
 
-Replication code and paper materials for the EPIC A study presented at **MEETCON-X** (5th International Scientific Research Congress, 2–4 December 2026, Ankara / online).
+Replication code and paper materials for the EPIC A study presented at **MEETCON-X** (5th International Scientific Research Congress, 2–4 December 2026, Ankara).
 
 > **Publication status.** The full text has been prepared and submitted for the conference proceedings. An **ISBN-listed conference booklet** is scheduled for publication on **15 December 2026**. Cite the proceedings version once the ISBN is available; until then, please cite this repository and the conference presentation.
 
