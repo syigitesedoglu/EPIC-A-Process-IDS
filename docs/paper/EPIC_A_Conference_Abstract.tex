@@ -1,0 +1,52 @@
+% !TEX program = xelatex
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setmainlanguage{english}
+\setmainfont{Times New Roman}
+\setsansfont{Arial}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{xcolor}
+\usepackage{setspace}
+\usepackage{microtype}
+\usepackage{hyperref}
+
+\definecolor{mainblue}{HTML}{1A3A5C}
+\hypersetup{colorlinks=false}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{0.65em}
+\onehalfspacing
+\pagestyle{empty}
+
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries
+Process-Level Intrusion Detection on EPIC~A:\\[0.25em]
+Temporal Context, Consistency Evidence, and a Locked Evaluation}
+
+\vspace{1.0em}
+{\large Sel\c{c}uk Yi\u{g}it ESEDO\u{G}LU \qquad Mehmet Yavuz YA\u{G}CI}
+
+\vspace{0.35em}
+{\small\color{black!55} Abstract \quad\textbar\quad 26 November 2026}
+\end{center}
+
+\vspace{0.85em}
+{\color{black}\rule{\textwidth}{0.8pt}}
+\vspace{1.0em}
+
+Attack detection on smart-grid process data is often treated as independent row classification. In practice, attacks unfold over time, and reported scores can look strong when the train--test split or the metric is too generous. We study this problem on EPIC~A, a publicly available set of labeled man-in-the-middle attacks against generator synchronization and reverse-power protection. The data contain nine process signals and six attack families across 33~runs.
+
+We propose a layered detector that keeps a classical Random Forest as the final classifier. Before classification, we add recent history within the same run, disagreement checks between commands or flags and physical measurements, and a PCA reconstruction score trained only on normal rows. Model choices are fixed on 26~development runs. Final scores are obtained once on a locked set of seven held-out runs, using true macro~F1 under a run-aware protocol.
+
+On that locked final set the method reaches a macro~F1 of~0.743, above decision tree, random forest, $k$-NN, and logistic regression baselines trained under the same split. Per-attack results are mixed. Several FDI cases improve clearly, while FDIA1 remains invisible in the process features alone and TDA2 is still missed. Temporal and consistency features improve detection in part of the attacks, yet the locked evaluation still shows clear blind spots. Some attacks appear to need evidence beyond process measurements.
+
+\vspace{1.1em}
+{\color{black}\rule{\textwidth}{0.45pt}}
+\vspace{0.55em}
+
+\noindent\textbf{Keywords.}\quad
+EPIC~A;\ process-level intrusion detection;\ false data injection;\ temporal context;\ evaluation protocol;\ macro~F1
+
+\end{document}

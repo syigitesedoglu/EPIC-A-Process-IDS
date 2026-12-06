@@ -1,0 +1,142 @@
+# Process-Level Intrusion Detection on EPIC A
+
+**Temporal Context, Consistency Evidence, and a Locked Evaluation**
+
+Replication code and paper materials for the EPIC A study presented at **MEETCON-X** (5th International Scientific Research Congress, 2–4 December 2026, Ankara / online).
+
+> **Publication status.** The full text has been prepared and submitted for the conference proceedings. An **ISBN-listed conference booklet** is scheduled for publication on **15 December 2026**. Cite the proceedings version once the ISBN is available; until then, please cite this repository and the conference presentation.
+
+---
+
+## Paper
+
+| Field | Value |
+| --- | --- |
+| **Title** | Process-Level Intrusion Detection on EPIC A: Temporal Context, Consistency Evidence, and a Locked Evaluation |
+| **Authors** | Selçuk Yiğit Esedoğlu; Asst. Prof. Mehmet Yavuz Yağcı |
+| **Affiliation** | Istanbul University-Cerrahpaşa, Department of Computer Engineering |
+| **Venue** | MEETCON-X — 5th International Scientific Research Congress |
+| **Dates** | 2–4 December 2026 (Ankara / Türkiye; online participation) |
+| **Proceedings** | ISBN conference booklet (expected **15 December 2026**) |
+| **Keywords** | EPIC A; process-level intrusion detection; false data injection; temporal context; evaluation protocol; macro F1 |
+
+Draft / submitted full text and abstract live under [`docs/paper/`](docs/paper/).
+
+### Suggested citation (pre-ISBN)
+
+```text
+Esedoğlu, S. Y., & Yağcı, M. Y. (2026). Process-level intrusion detection on EPIC A:
+Temporal context, consistency evidence, and a locked evaluation. Paper presented at
+MEETCON-X (5th International Scientific Research Congress), 2–4 December 2026,
+Ankara, Türkiye. Proceedings with ISBN forthcoming (15 December 2026).
+Code: https://github.com/syigitesedoglu/EPIC-A-Process-IDS
+```
+
+After the booklet is online, replace the last lines with the official ISBN / page range.
+
+---
+
+## What this repository contains
+
+- **Layered detector** on EPIC A process signals: temporal context (past 10/30 rows in-run), command–measurement consistency checks, and a normal-only PCA reconstruction score, with a classical **Random Forest** as the final classifier.
+- **Locked, run-aware evaluation**: 26 development runs (GroupKFold) + 7 held-out final runs scored once; primary metric **true macro F1**.
+- Frozen snapshot of the final protocol and scores (`frozen_2026-11-08_epica/`).
+- Paper sources (LaTeX / PDF) and key figures.
+
+**Headline locked-final result (true macro F1):** **0.743** (proposed method), above DT / RF / *k*-NN / LR baselines under the same split. Per-family scores are mixed: strong on FDIA2–4 and TDA1; **FDIA1** and **TDA2** remain blind spots in the process-only view.
+
+---
+
+## Repository layout
+
+```text
+src/
+  epica.py              # data paths, protocol constants, metrics
+  epica_method.py       # feature layers + Guard / PCA score
+scripts/
+  20_a_…20_i_…          # run-id build → baselines → method → locked final → posthoc
+outputs/                # CSV results used in the paper
+frozen_2026-11-08_epica/
+docs/paper/             # full text, abstract, bibliography
+docs/figures/           # paper / talk figures
+data/                   # place EPIC Attack Datasets here (not shipped)
+```
+
+---
+
+## Data (required to re-run)
+
+This repo does **not** redistribute the EPIC Attack Datasets. Obtain the public EPIC A release (Tan et al., SmartGridComm 2024) and place it at:
+
+```text
+data/EPIC_Attack_Datasets/
+  dataset_raw/dataset_EPICA_raw.csv
+  EPICA_Dataset/…
+```
+
+Alternatively:
+
+```bash
+# Windows PowerShell
+$env:EPIC_A_DATA = "C:\path\to\EPIC_Attack_Datasets"
+```
+
+See [`data/README.md`](data/README.md).
+
+---
+
+## Setup
+
+```bash
+python -m venv .venv
+# Windows:
+.venv\Scripts\activate
+pip install -r requirements.txt
+```
+
+---
+
+## Reproduce (high level)
+
+From the repository root (with data in place):
+
+```bash
+python scripts/20_a_epica_run_ids.py
+python scripts/20_b_epica_protocol_check.py
+python scripts/20_c_epica_baselines_dev.py
+python scripts/20_d_epica_method_dev.py
+python scripts/20_e_epica_method_tune.py
+python scripts/20_f_epica_final.py          # locked final (run once)
+```
+
+Optional post-hoc / CI scripts: `20_g`, `20_h`, `20_i`.
+
+The **frozen** folder records the exact protocol and hashes used for the reported final numbers (final runs: `FDIA1_4`, `FDIA2_4`, `TDA1_5`, `FDIA3_5`, `FDIA4_x17524`, `FDIA4_5`, `TDA2_4`).
+
+---
+
+## Method sketch
+
+1. **Temporal context** — summaries of the same run’s recent past only (no future leakage).
+2. **Consistency evidence** — flags when commands / protection flags disagree with physical measurements.
+3. **PCA guard score** — reconstruction error fit on normal development rows only; passed as a continuous feature (not a hard alarm threshold).
+4. **Classifier** — Random Forest (200 trees; settings locked on development runs).
+
+---
+
+## Related work / dataset credit
+
+- Tan et al., EPIC A labeled MITM attacks (SmartGridComm 2024).
+- EPIC testbed literature (iTrust / SUTD and follow-on studies).
+- Classical baselines compared under random vs run-aware splits (Mei-style notebooks context discussed in the paper).
+
+---
+
+## License
+
+Code in this repository is released for academic reuse. Please cite the MEETCON-X paper / proceedings when you use it. The EPIC Attack Datasets remain under their original terms.
+
+## Contact
+
+- Selçuk Yiğit Esedoğlu — `s.esedoglu@ogr.iuc.edu.tr`
+- Asst. Prof. Mehmet Yavuz Yağcı — `myavuz.yagci@iuc.edu.tr`

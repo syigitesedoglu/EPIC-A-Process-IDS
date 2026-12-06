@@ -1,0 +1,29 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.env
+.DS_Store
+Thumbs.db
+
+# Local data (download separately; do not commit the raw EPIC Attack Datasets)
+data/EPIC_Attack_Datasets/
+*.csv.bak
+
+# Editor / OS junk
+~$*
+.idea/
+.vscode/
+
+# LaTeX build leftovers (keep sources and PDF under docs/paper)
+docs/paper/*.aux
+docs/paper/*.bbl
+docs/paper/*.bcf
+docs/paper/*.blg
+docs/paper/*.log
+docs/paper/*.out
+docs/paper/*.run.xml
+docs/paper/*.toc
+docs/paper/*.nav
+docs/paper/*.snm

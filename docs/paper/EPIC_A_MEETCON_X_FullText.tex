@@ -1,0 +1,344 @@
+% !TEX program = xelatex
+% MEETCON-X full-text draft (English). Later converted to Word for submission.
+% Style aligned with congress rules: Times New Roman, 12 pt, single spacing, no first-line indent.
+\documentclass[12pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setmainlanguage{english}
+\setmainfont{Times New Roman}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{setspace}
+\singlespacing
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{amsmath}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,calc}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{hyperref}
+\hypersetup{
+  colorlinks=false,
+  hidelinks,
+  pdfborder={0 0 0}
+}
+\usepackage{microtype}
+\usepackage[style=apa,backend=biber]{biblatex}
+\DeclareLanguageMapping{english}{english-apa}
+\addbibresource{EPIC_A_MEETCON_X_refs.bib}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+\pagestyle{plain}
+\captionsetup{font=small,labelfont=bf,skip=4pt}
+\setlist{itemsep=2pt,topsep=3pt,leftmargin=*}
+\renewcommand{\arraystretch}{1.12}
+
+% MEETCON-style section heads: ALL CAPS, bold, no numbering
+\usepackage{titlesec}
+\titleformat{\section}{\normalsize\bfseries\MakeUppercase}{}{0em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{}{0em}{}
+\titlespacing*{\section}{0pt}{1.1em}{0.45em}
+\titlespacing*{\subsection}{0pt}{0.85em}{0.3em}
+
+\begin{document}
+
+\begin{center}
+{\normalsize\bfseries PROCESS-LEVEL INTRUSION DETECTION ON EPIC~A:\\
+TEMPORAL CONTEXT, CONSISTENCY EVIDENCE, AND A LOCKED EVALUATION}
+
+\vspace{0.9em}
+{\bfseries Sel\c{c}uk Yi\u{g}it ESEDO\u{G}LU\textsuperscript{1}}\\[0.25em]
+\textsuperscript{1}Istanbul University-Cerrahpa\c{s}a, Faculty of Engineering,
+Department of Computer Engineering, Istanbul, Turkey\\[0.15em]
+\textsuperscript{1}s.esedoglu@ogr.iuc.edu.tr \quad +90 539 309 14 06\\[0.7em]
+{\bfseries Asst.\ Prof.\ Mehmet Yavuz YA\u{G}CI\textsuperscript{2}}\\[0.25em]
+\textsuperscript{2}Istanbul University-Cerrahpa\c{s}a, Faculty of Engineering,
+Department of Computer Engineering, Istanbul, Turkey\\[0.15em]
+\textsuperscript{2}ORCID ID: https://orcid.org/0000-0003-3589-3278\\[0.15em]
+\textsuperscript{2}myavuz.yagci@iuc.edu.tr \quad +90 539 508 24 43
+\end{center}
+
+\vspace{0.4em}
+
+\section{Abstract}
+Attack detection on smart-grid process data is often treated as independent row classification. In practice, attacks unfold over time, and reported scores can look strong when the train--test split or the metric is too generous. We study this problem on EPIC~A, a publicly available set of labeled man-in-the-middle attacks against generator synchronization and reverse-power protection. The data contain nine process signals and six attack families across 33~runs.
+
+We propose a layered detector that keeps a classical Random Forest as the final classifier. Before classification, we add recent history within the same run, disagreement checks between commands or flags and physical measurements, and a PCA reconstruction score trained only on normal rows. Model choices are fixed on 26~development runs. Final scores are obtained once on a locked set of seven held-out runs, using true macro~F1 under a run-aware protocol.
+
+On that locked final set the method reaches a macro~F1 of~0.743, above decision tree, random forest, $k$-NN, and logistic regression baselines trained under the same split. Per-attack results are mixed. Several FDI cases improve clearly, while FDIA1 remains invisible in the process features alone and TDA2 is still missed. Temporal and consistency features improve detection in part of the attacks, yet the locked evaluation still shows clear blind spots. Some attacks appear to need evidence beyond process measurements.
+
+\textbf{Keywords:} EPIC~A; process-level intrusion detection; false data injection; temporal context; evaluation protocol; macro~F1
+
+\section{Introduction}
+Process-level intrusion detection in smart grids is often cast as supervised classification over single measurement rows. That setup is easy to train, yet it misses important structure. Many attacks leave evidence across a short recent window rather than in one sample. Reported scores can also look too strong when train and test rows come from the same run, or when the metric is not a true F1 score. Leakage and weak evaluation design are known problems in machine learning \parencite{kapoor2023,arp2022}, including time-series anomaly benchmarks and adjusted scoring rules \parencite{wu2021,kim2022}.
+
+The EPIC testbed is a controlled electric-power platform for cyber-physical security work \parencite{adepu2019,ahmed2021}. Generator-synchronization attacks on EPIC have also been studied as a feasibility problem \parencite{kandasamy2020}. EPIC~A adds labeled man-in-the-middle attacks against generator synchronization and reverse-power protection \parencite{tan2024}. The process view has nine signals and six attack families (FDIA1--4, TDA1--2) across 33~runs. Public numerical baselines on these attack runs are still few. Classical models are available in the notebooks of \textcite{mei2025}. A transformer-style detector appears in the PowerBERT materials linked to \textcite{tan2024}. The scores from both sources are useful, but their splits and metrics do not always match a run-aware protocol.
+
+Physics and consistency checks are another common route for detection \parencite{giraldo2018}. On EPIC data, earlier work mined data-centric invariants from normal operation \parencite{hudani2022}. Reconstruction-only detectors can still fail under constrained attacks \parencite{erba2020}, so an anomaly score alone is a weak defense. ICS surveys raise the same point about evaluation care and the limits of learning-only pipelines \parencite{umer2022,conti2021}. If the process view does not show the attack, network evidence may be needed \parencite{sahu2021}. Newer EPIC-related studies also mix synthetic or network-side settings \parencite{yadgar2025,maganti2026}.
+
+In this paper we make three contributions:
+\begin{enumerate}[label=(\textit{\roman*})]
+\item show that a random row split can inflate classical scores relative to a run-aware split on EPIC~A;
+\item separate PowerBERT's windowing and $(P+R)/2$ reporting from true macro~F1 over time;
+\item evaluate a layered detector with temporal context, command--measurement consistency checks, and a PCA guard score, then report locked final results against classical baselines under the same protocol.
+\end{enumerate}
+
+\section{Research and Findings}
+
+\subsection{Dataset}
+EPIC~A is a labeled MITM attack set on process measurements \parencite{tan2024}. After dropping incomplete rows, the working table has 21689 samples, 33~runs, and six attack families: 12977 Normal, 3157 FDIA, and 5555 TDA. Each row carries nine process signals from the attack traffic: Generator~2 active power, reactive power, current, and phase angle; the motor-drive speed command; and four control flags (start synchronization, in synchronism, Generator~1 reverse-power, and Generator~2 reverse-power). For the locked comparison we map labels to Normal, FDIA, and TDA; family-level scores are checked afterward. Labeled process-level attack sets of this kind remain scarce \parencite{conti2021}.
+
+The six families are listed in Table~\ref{tab:attacks}. FDIA falsifies values or flags on the path; TDA delays legitimate control actions. Two families hit generator synchronization; four hit reverse-power protection.
+
+\begin{center}
+\footnotesize
+\captionof{table}{EPIC~A attack families: mechanism and operational effect}\label{tab:attacks}
+\begin{tabular}{@{}p{1.35cm}p{6.55cm}p{5.0cm}@{}}
+\toprule
+\textbf{Family} & \textbf{What the attacker does} & \textbf{Operational effect} \\
+\midrule
+FDIA1 & Changes the SCADA ``synchronize'' command to false before it reaches the controller & Plant cannot complete synchronization \\
+FDIA2 & Spoofs the displayed phase-angle value & Operator cannot finish the sync step \\
+FDIA3 & Disables a reverse-power flag and sets speeds against reverse-power logic & Generator drifts toward negative power \\
+FDIA4 & Forces a reverse-power flag and lowers speed & Negative power rises quickly; trip risk \\
+TDA1 & Delays the speed command needed for synchronization & Phase angle does not converge to zero \\
+TDA2 & Delays the speed correction used by reverse-power logic & Power falls slowly into the negative region \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Method}
+The final classifier is a classical Random Forest (200 trees). Before that step, each row is expanded with three evidence layers (Figure~\ref{fig:proposed}). The layers follow physics and consistency checks used in earlier cyber-physical systems work \parencite{giraldo2018,hudani2022}; the learner itself stays in the classical family used by \textcite{mei2025}.
+
+\begin{center}
+\begin{tikzpicture}[
+  font=\footnotesize\bfseries,
+  node distance=0.30cm,
+  box/.style={
+    rounded corners=2.5pt,
+    align=center,
+    inner sep=5pt,
+    minimum height=1.25cm,
+    text width=2.05cm,
+    line width=0.9pt,
+    font=\footnotesize\bfseries
+  },
+  arr/.style={-{Latex[length=2.3mm]}, line width=1.05pt, draw=black!70}
+]
+\definecolor{cRaw}{HTML}{1F4E79}
+\definecolor{cTime}{HTML}{0E7C7B}
+\definecolor{cCons}{HTML}{C45C26}
+\definecolor{cPca}{HTML}{8B3A62}
+\definecolor{cRf}{HTML}{2F6B3A}
+\definecolor{cOut}{HTML}{3D3D3D}
+\definecolor{cLayer}{HTML}{D97706}
+
+\node[box, draw=cRaw, fill=cRaw!12, text=cRaw!95!black] (raw) {9 process\\signals};
+\node[box, draw=cTime, fill=cTime!14, text=cTime!95!black, right=of raw] (time) {Temporal\\context\\(past only)};
+\node[box, draw=cCons, fill=cCons!14, text=cCons!95!black, right=of time] (cons) {Consistency\\evidence};
+\node[box, draw=cPca, fill=cPca!12, text=cPca!95!black, right=of cons] (pca) {PCA\\guard\\score};
+\node[box, draw=cRf, fill=cRf!14, text=cRf!95!black, right=of pca] (rf) {Random\\Forest\\(200 trees)};
+\node[box, draw=cOut, fill=cOut!10, text=cOut, right=of rf] (out) {Normal /\\FDIA /\\TDA};
+
+\draw[arr] (raw) -- (time);
+\draw[arr] (time) -- (cons);
+\draw[arr] (cons) -- (pca);
+\draw[arr] (pca) -- (rf);
+\draw[arr] (rf) -- (out);
+
+\node[draw=cLayer, line width=1.0pt, densely dashed, inner sep=6pt, rounded corners=3pt,
+  fit=(time)(cons)(pca),
+  label={[font=\scriptsize\bfseries, text=cLayer]above:evidence layers}] {};
+\end{tikzpicture}
+\captionof{figure}{Proposed layered detector. Temporal context, consistency checks, and a PCA guard score are added before Random Forest classification.}\label{fig:proposed}
+\end{center}
+
+\textbf{Temporal context.} Only past rows from the same run are used. We summarize the previous 10 and 30 rows: means and volatility of power and angle, recent changes, and time since selected commands or flags last changed. No future values enter the features.
+
+\textbf{Consistency evidence.} Disagreements between commands/flags and physical measurements are encoded as features. Examples: a synchronization request without the expected power response, or reverse-power conditions that conflict with the matching flag. Similar checks appear in mined invariants and decision-tree invariant work \parencite{hudani2022,samiah2025}.
+
+\textbf{PCA guard score.} PCA is fit on normal development rows only, after scaling selected power, angle, and temporal context columns. Components keep 95\% of the training variance. Each row gets a mean squared reconstruction error, added as one continuous feature. There is no separate alarm threshold; the Random Forest reads the score as a feature. Reconstruction-only detectors can be brittle \parencite{erba2020}, so the score is used with the temporal and consistency layers, not alone.
+
+The concatenated features go into a Random Forest with 200 trees and a minimum leaf size of 2. That choice is fixed on development runs and locked for the final test. Classical baselines (Decision Tree, Random Forest, $k$-NN, and Logistic Regression) train on the nine raw process signals only, with StandardScaler and GroupKFold grid search on development runs. The grids cover tree depth and split criteria, neighbor counts and distance weights, and logistic-regression $C$. Each baseline's best development setting is applied once to the locked final runs.
+
+\subsection{Evaluation protocol}
+The protocol is locked and run-aware. Model choices are fixed on 26~development runs. Final scores are taken once on seven held-out runs. Those final runs match the PowerBERT test set: FDIA1\_4, FDIA2\_4, TDA1\_5, FDIA3\_5, FDIA4\_4, FDIA4\_5, and TDA2\_4 (3509 rows). In the raw table, FDIA4\_4 is the unnamed block FDIA4\_x17524 (starting at row 17524). PowerBERT's FDIA2\_5 run is missing from the raw table, so FDIA2\_4 replaces it. The other 26 runs stay in development only, with 4-fold GroupKFold by run. The score we report is true macro~F1 on the time-ordered sequence. That blocks two shortcuts: mixing train and test rows from the same run, and reporting averages that are not standard F1 \parencite{kapoor2023,arp2022,kim2022}.
+
+Let $P$ be precision and $R$ be recall for a class. Class-wise F1 is their harmonic mean:
+\begin{equation}
+\mathrm{F1} = \frac{2PR}{P+R}.
+\label{eq:f1}
+\end{equation}
+Macro~F1 averages those class-wise scores with equal weight. With $C$ classes (here Normal, FDIA, and TDA),
+\begin{equation}
+\mathrm{Macro\text{-}F1} = \frac{1}{C}\sum_{c=1}^{C} \mathrm{F1}_{c}.
+\label{eq:macrof1}
+\end{equation}
+Equation~\eqref{eq:macrof1} is the locked-final score. The set is imbalanced: Normal rows dominate, so accuracy can look strong while attack classes stay weak. Macro~F1 weights Normal, FDIA, and TDA equally. Equation~\eqref{eq:f1} is also the harmonic mean, not the arithmetic mean $(P+R)/2$ that some notebooks call ``F1''.
+
+We also replay two external setups. For \textcite{mei2025}, the classical models are run under both a random row split and a run-aware split. For PowerBERT, we keep their run separation and separate their reported $(P+R)/2$ style from true F1 under the same windowing logic \parencite{tan2024}.
+
+\subsection{Results}
+For Mei-style models, switching from a random row split to a run-aware split cuts both accuracy and macro~F1 (Figure~\ref{fig:mei}). The drop is large for Random Forest, $k$-NN, and Decision Tree. A split that mixes rows from the same run therefore overstates how well these models travel to new runs.
+
+\begin{center}
+\definecolor{cRand}{HTML}{00796B}
+\definecolor{cRun}{HTML}{E65100}
+\begin{tikzpicture}
+\begin{axis}[
+  name=acc,
+  width=0.46\linewidth,
+  height=4.7cm,
+  ybar,
+  bar width=8.5pt,
+  ymin=0.45,
+  ymax=1.10,
+  enlarge x limits=0.24,
+  symbolic x coords={RF,kNN,DT,LR},
+  xtick=data,
+  xticklabels={RF,$k$-NN,DT,LR},
+  ylabel={Score},
+  title={Accuracy},
+  title style={font=\small\bfseries},
+  tick label style={font=\scriptsize},
+  label style={font=\small},
+  axis line style={black!70, line width=0.7pt},
+  grid=major,
+  major grid style={dotted,black!35},
+  legend style={
+    font=\scriptsize\bfseries,
+    at={(1.08,1.22)},
+    anchor=south,
+    legend columns=2,
+    /tikz/every even column/.append style={column sep=10pt},
+    draw=none,
+    fill=none
+  }
+]
+\addplot[
+  fill=cRand, draw=black!75, line width=0.6pt,
+  nodes near coords,
+  every node near coord/.append style={
+    font=\tiny\bfseries, /pgf/number format/fixed, /pgf/number format/precision=2,
+    anchor=south, yshift=3pt
+  }
+] coordinates {(RF,0.932) (kNN,0.909) (DT,0.911) (LR,0.749)};
+\addplot[
+  fill=cRun, draw=black!75, line width=0.6pt,
+  nodes near coords,
+  every node near coord/.append style={
+    font=\tiny\bfseries, /pgf/number format/fixed, /pgf/number format/precision=2,
+    anchor=south, xshift=2.2pt, yshift=3pt
+  }
+] coordinates {(RF,0.714) (kNN,0.686) (DT,0.678) (LR,0.678)};
+\legend{Random row split, Run-aware split}
+\end{axis}
+\begin{axis}[
+  at={(acc.south east)},
+  anchor=south west,
+  xshift=1.2cm,
+  width=0.46\linewidth,
+  height=4.7cm,
+  ybar,
+  bar width=8.5pt,
+  ymin=0.45,
+  ymax=1.10,
+  enlarge x limits=0.24,
+  symbolic x coords={RF,kNN,DT,LR},
+  xtick=data,
+  xticklabels={RF,$k$-NN,DT,LR},
+  title={Macro F1},
+  title style={font=\small\bfseries},
+  tick label style={font=\scriptsize},
+  axis line style={black!70, line width=0.7pt},
+  grid=major,
+  major grid style={dotted,black!35}
+]
+\addplot[
+  fill=cRand, draw=black!75, line width=0.6pt,
+  nodes near coords,
+  every node near coord/.append style={
+    font=\tiny\bfseries, /pgf/number format/fixed, /pgf/number format/precision=2,
+    anchor=south, yshift=3pt
+  }
+] coordinates {(RF,0.918) (kNN,0.894) (DT,0.896) (LR,0.638)};
+\addplot[
+  fill=cRun, draw=black!75, line width=0.6pt,
+  nodes near coords,
+  every node near coord/.append style={
+    font=\tiny\bfseries, /pgf/number format/fixed, /pgf/number format/precision=2,
+    anchor=south, xshift=2.2pt, yshift=3pt
+  }
+] coordinates {(RF,0.633) (kNN,0.589) (DT,0.581) (LR,0.563)};
+\end{axis}
+\end{tikzpicture}
+\captionof{figure}{Mei-style models under a random row split versus a run-aware split (33 runs, 5 rounds). Both accuracy and macro~F1 fall when run leakage is removed.}\label{fig:mei}
+\end{center}
+
+Table~\ref{tab:final} gives the locked final scores under true F1. Normal, FDIA, and TDA are class-wise F1; Macro F1 is their unweighted mean. The proposed method scores 0.743 and beats Decision Tree, Random Forest, $k$-NN, and Logistic Regression trained on the same split with the nine raw signals. Development macro~F1 was 0.735, so the locked final (0.743) stays in the same range. False alarms stay low (FDIA precision 0.98, TDA precision 1.00).
+
+\begin{center}
+\small
+\captionof{table}{Locked final scores under true F1. Normal / FDIA / TDA columns are class-wise F1.}\label{tab:final}
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Model} & \textbf{Macro F1} & \textbf{Normal F1} & \textbf{FDIA F1} & \textbf{TDA F1} \\
+\midrule
+\textbf{Proposed} & \textbf{0.743} & 0.825 & \textbf{0.753} & 0.651 \\
+DT & 0.637 & 0.812 & 0.244 & \textbf{0.854} \\
+RF & 0.591 & 0.731 & 0.402 & 0.640 \\
+$k$-NN & 0.543 & 0.654 & 0.402 & 0.574 \\
+LR & 0.447 & 0.637 & 0.217 & 0.488 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Table~\ref{tab:per_attack} gives the same locked final by attack family (attack-class F1 under true F1). On FDIA2--4 and TDA1 the proposed method reaches 0.92--0.99. FDIA1 and TDA2 stay at 0.00. For FDIA1 the blocked synchronize command leaves almost no physical trace, so the process view looks like normal waiting. TDA2 is missed on the locked final run even though development TDA2 was stronger; Decision Tree still reaches 0.84 on that family, so the miss is tied to our method rather than a missing label. Process-only detection therefore fails on these two families, and network-side or cross-layer evidence is needed \parencite{sahu2021}.
+
+\begin{center}
+\small
+\captionof{table}{Locked final attack-class F1 by family (true F1).}\label{tab:per_attack}
+\begin{tabular}{lcccccc}
+\toprule
+\textbf{Model} & \textbf{FDIA1} & \textbf{FDIA2} & \textbf{FDIA3} & \textbf{FDIA4} & \textbf{TDA1} & \textbf{TDA2} \\
+\midrule
+\textbf{Proposed} & 0.00 & \textbf{0.96} & \textbf{0.94} & \textbf{0.92} & \textbf{0.99} & 0.00 \\
+DT & 0.00 & 0.02 & 0.72 & 0.06 & 0.90 & \textbf{0.84} \\
+RF & 0.00 & 0.54 & 0.47 & 0.50 & \textbf{0.99} & 0.00 \\
+$k$-NN & 0.15 & 0.54 & 0.47 & 0.48 & 0.97 & 0.01 \\
+LR & 0.00 & 0.00 & 0.60 & 0.03 & 0.76 & 0.26 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Table~\ref{tab:powerbert} puts our predictions next to PowerBERT notebook scores under the notebook style $(P+R)/2$ and the same windowed test view. PowerBERT keeps runs apart, but the notebook ``F1'' is not the harmonic mean in Equation~\eqref{eq:f1}, and its windows can drop attack onsets. With that matched view, FDIA3, FDIA4, and TDA1 are close. On FDIA2 we score higher; on FDIA1 and TDA2 PowerBERT scores higher. For FDIA2 the notebook arithmetic score is 0.56, while the true harmonic F1 from the same precision/recall pair is about 0.20. The FDIA2 test run also differs (PowerBERT used FDIA2\_5; we used FDIA2\_4), so that cell is not a one-to-one match.
+
+\begin{center}
+\small
+\captionof{table}{PowerBERT notebook comparison under $(P+R)/2$ and matched windowing. Higher is better.}\label{tab:powerbert}
+\begin{tabular}{lcc}
+\toprule
+\textbf{Attack} & \textbf{Proposed} & \textbf{PowerBERT notebook} \\
+\midrule
+FDIA1 & 0.00 & 0.70 \\
+FDIA2 & 0.99 & 0.56 \\
+FDIA3 & 1.00 & 0.99 \\
+FDIA4 & 0.93 & 0.98 \\
+TDA1 & 0.99 & 0.99 \\
+TDA2 & 0.00 & 0.77 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Conclusion}
+On EPIC~A, the layered detector reaches a higher locked-final macro~F1 than the classical baselines under a run-aware protocol. Temporal context and consistency checks improve several FDI cases. They are not enough for every family: FDIA1 stays nearly invisible in the process view, and TDA2 is still missed. Those two cases point to a clear limit of process-only detection.
+
+Next steps are practical. We plan SHAP-based feature checks, features that depend less on absolute signal level, and network-side evidence for attacks that the process signals do not show \parencite{sahu2021,maganti2026}. We also plan to study how related measurements move together during an attack and what that reveals about root cause.
+
+\printbibliography[title={References}]
+
+\end{document}
