@@ -1,4 +1,4 @@
-"""Step 20c: the supervised models of Mei et al. (2025) on the development runs of experiment 2 (EPIC A). Each of the
+"""Step 03: the supervised models of Mei et al. (2025) on the development runs of EPIC A. Each of the
 N_FOLDS dev folds is held out once; hyperparameters are chosen on the other folds' runs only (inner GroupKFold, same grids
 and f1_macro objective as Mei et al.), the scaler is fitted on training rows. Final runs are not touched."""
 import sys

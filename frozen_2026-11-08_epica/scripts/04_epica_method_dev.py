@@ -1,4 +1,4 @@
-"""Step 20d: our method on the dev folds of experiment 2, built up layer by layer (raw -> + context -> + evidence ->
+"""Step 04: our method on the dev folds of the EPIC A study, built up layer by layer (raw -> + context -> + evidence ->
 + guard score). Same RF recipe for every layer, so the gain comes from the features; final runs are not touched."""
 import sys
 import time

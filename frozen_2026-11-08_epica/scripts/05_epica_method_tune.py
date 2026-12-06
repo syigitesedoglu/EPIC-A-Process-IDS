@@ -1,4 +1,4 @@
-"""Step 20e: last dev round for our method. (1) slow context (100 rows) for FDIA1-like attacks, (2) control-room
+"""Step 05: last dev round for our method. (1) slow context (100 rows) for FDIA1-like attacks, (2) control-room
 persistence: decide on the mean probability of the last k rows. Chosen on the dev folds only."""
 import sys
 import time
@@ -23,7 +23,7 @@ guard_cols = ["TotW", "TotVar", "A.phsA", "Phv.neut.ang"] + [c for c in ctx.colu
 both = pd.concat([raw, ctx], axis=1)
 
 rows, per_type = [], {}
-for name, parts in {"full (20d)": [raw, ctx, ev], "full + slow": [raw, ctx, ev, slow]}.items():
+for name, parts in {"full (04)": [raw, ctx, ev], "full + slow": [raw, ctx, ev, slow]}.items():
     X = pd.concat(parts, axis=1)
     proba = pd.DataFrame(index=dev.index, columns=CLASSES, dtype=float)
     t = time.time()

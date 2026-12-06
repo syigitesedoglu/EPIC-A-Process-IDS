@@ -1,4 +1,4 @@
-"""Experiment 2: EPIC A (Tan et al. 2024, real MITM attacks). Data, frozen protocol constants and metrics.
+"""EPIC A (Tan et al. 2024, real MITM attacks). Data, frozen protocol constants and metrics.
 Rows are the raw file's rows (dataset_EPICA_raw.csv, rows with missing measurements dropped); every row knows its run."""
 from pathlib import Path
 

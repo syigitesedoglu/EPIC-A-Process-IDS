@@ -1,4 +1,4 @@
-"""Figures for the experiment 2 report (EPIC A final); not part of the pipeline."""
+"""Figures for the EPIC A final report; not part of the pipeline."""
 from pathlib import Path
 
 import matplotlib

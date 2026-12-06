@@ -1,4 +1,4 @@
-"""Experiment 2, our method: causal context and consistency evidence for every row (only the row itself and earlier rows
+"""EPIC A method: causal context and consistency evidence for every row (only the row itself and earlier rows
 of the same run are used), plus a guard score (PCA rebuild error, fitted on normal training rows)."""
 import numpy as np
 import pandas as pd
