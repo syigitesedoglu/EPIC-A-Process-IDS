@@ -134,7 +134,9 @@ The **frozen** folder records the exact protocol and hashes used for the reporte
 
 ## License
 
-Code in this repository is released for academic reuse. Please cite the MEETCON-X paper / proceedings when you use it. The EPIC Attack Datasets remain under their original terms.
+This repository’s code and documentation are © 2026 Selçuk Yiğit Esedoğlu and Mehmet Yavuz Yağcı, released under the [MIT License](LICENSE).
+
+If you use this work, please cite our MEETCON-X paper / proceedings (ISBN booklet expected 15 December 2026; see citation block above).
 
 ## Contact
 
