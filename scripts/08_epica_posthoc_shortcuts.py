@@ -1,4 +1,4 @@
-"""Step 20h (POST-HOC diagnosis, after the locked final): does our method lean on (a) absolute power level, which shifts
+"""Step 08 (POST-HOC diagnosis, after the locked final): does our method lean on (a) absolute power level, which shifts
 with the operating point, or (b) 'rows since a flag changed' counters, which can encode the experiment's script timing
 instead of physics? Each feature group is removed in turn; dev folds as before, final runs only as a diagnostic.
 Nothing here replaces the reported final results."""

@@ -1,4 +1,4 @@
-"""Step 20a: which run does every row of dataset_EPICA_raw.csv come from? Each run file of EPICA_Dataset is found inside
+"""Step 01: which run does every row of dataset_EPICA_raw.csv come from? Each run file of EPICA_Dataset is found inside
 the raw file by an exact match of its measurements; the rows no run file covers form unnamed runs, named after the
 neighbouring run whose attack kind (FDIA / TDA) matches their labels."""
 import sys

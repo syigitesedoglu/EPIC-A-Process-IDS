@@ -1,4 +1,4 @@
-"""Step 20b: show the frozen split of experiment 2 (final runs and the dev folds) before anything is trained."""
+"""Step 02: show the frozen split of experiment 2 (final runs and the dev folds) before anything is trained."""
 import sys
 from pathlib import Path
 

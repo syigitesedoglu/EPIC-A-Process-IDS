@@ -54,7 +54,7 @@ src/
   epica.py              # data paths, protocol constants, metrics
   epica_method.py       # feature layers + Guard / PCA score
 scripts/
-  20_a_…20_i_…          # run-id build → baselines → method → locked final → posthoc
+  01_…09_…              # run-id build → baselines → method → locked final → posthoc
 outputs/                # CSV results used in the paper
 frozen_2026-11-08_epica/
 docs/paper/             # paper metadata (full text after ISBN release)
@@ -101,15 +101,15 @@ pip install -r requirements.txt
 From the repository root (with data in place):
 
 ```bash
-python scripts/20_a_epica_run_ids.py
-python scripts/20_b_epica_protocol_check.py
-python scripts/20_c_epica_baselines_dev.py
-python scripts/20_d_epica_method_dev.py
-python scripts/20_e_epica_method_tune.py
-python scripts/20_f_epica_final.py          # locked final (run once)
+python scripts/01_epica_run_ids.py
+python scripts/02_epica_protocol_check.py
+python scripts/03_epica_baselines_dev.py
+python scripts/04_epica_method_dev.py
+python scripts/05_epica_method_tune.py
+python scripts/06_epica_final.py          # locked final (run once)
 ```
 
-Optional post-hoc / CI scripts: `20_g`, `20_h`, `20_i`.
+Optional post-hoc / CI scripts: `07_`, `08_`, `09_`.
 
 The **frozen** folder records the exact protocol and hashes used for the reported final numbers (final runs: `FDIA1_4`, `FDIA2_4`, `TDA1_5`, `FDIA3_5`, `FDIA4_x17524`, `FDIA4_5`, `TDA2_4`).
 
