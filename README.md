@@ -16,7 +16,7 @@ Replication code and paper materials for the EPIC A study presented at **MEETCON
 | **Authors** | Selçuk Yiğit Esedoğlu; Asst. Prof. Mehmet Yavuz Yağcı |
 | **Affiliation** | Istanbul University-Cerrahpaşa, Department of Computer Engineering |
 | **Venue** | MEETCON-X — 5th International Scientific Research Congress |
-| **Dates** | 2–4 December 2026 (Ankara / Türkiye; online participation) |
+| **Dates** | 2–4 December 2026 |
 | **Proceedings** | ISBN conference booklet (expected **15 December 2026**) |
 | **Keywords** | EPIC A; process-level intrusion detection; false data injection; temporal context; evaluation protocol; macro F1 |
 
