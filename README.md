@@ -40,7 +40,7 @@ After the booklet is online, replace the last lines with the official ISBN / pag
 
 - **Layered detector** on EPIC A process signals: temporal context (past 10/30 rows in-run), command–measurement consistency checks, and a normal-only PCA reconstruction score, with a classical **Random Forest** as the final classifier.
 - **Locked, run-aware evaluation**: 26 development runs (GroupKFold) + 7 held-out final runs scored once; primary metric **true macro F1**.
-- Frozen snapshot of the final protocol and scores (`frozen_2026-11-08_epica/`).
+- A **frozen** archive of that locked protocol (`frozen_2026-11-08_epica/`) — see below.
 - Paper citation metadata and key figures.
 
 **Headline locked-final result (true macro F1):** **0.743** (proposed method), above DT / RF / *k*-NN / LR baselines under the same split. Per-family scores are mixed: strong on FDIA2–4 and TDA1; **FDIA1** and **TDA2** remain blind spots in the process-only view.
@@ -56,7 +56,7 @@ src/
 scripts/
   01_…09_…              # run-id build → baselines → method → locked final → posthoc
 outputs/                # CSV results used in the paper
-frozen_2026-11-08_epica/
+frozen_2026-11-08_epica/  # locked protocol + scores from 2026-11-08
 docs/paper/             # paper metadata (full text after ISBN release)
 docs/figures/           # paper / talk figures
 data/                   # place EPIC Attack Datasets here (not shipped)
@@ -111,7 +111,15 @@ python scripts/06_epica_final.py          # locked final (run once)
 
 Optional post-hoc / CI scripts: `07_`, `08_`, `09_`.
 
-The **frozen** folder records the exact protocol and hashes used for the reported final numbers (final runs: `FDIA1_4`, `FDIA2_4`, `TDA1_5`, `FDIA3_5`, `FDIA4_x17524`, `FDIA4_5`, `TDA2_4`).
+---
+
+## What “frozen” means
+
+Design choices (features, model settings, which runs are final) were fixed on the **development** runs. The seven held-out runs were then scored **once**. We call that a *locked* evaluation: you do not keep retuning after seeing the final numbers.
+
+`frozen_2026-11-08_epica/` is a dated snapshot of that moment (8 November 2026): the scripts and result CSVs used for the paper figures, plus `SHA256.txt` hashes so the reported scores can be checked against those exact files. Later edits under `scripts/` or `src/` do not change what that folder records.
+
+**Locked final runs:** `FDIA1_4`, `FDIA2_4`, `TDA1_5`, `FDIA3_5`, `FDIA4_x17524`, `FDIA4_5`, `TDA2_4`.
 
 ---
 
