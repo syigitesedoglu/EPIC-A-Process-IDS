@@ -6,6 +6,19 @@ Replication code and paper materials for the EPIC A study presented at **MEETCON
 
 > **Publication status.** The full text has been prepared and submitted for the conference proceedings. An **ISBN-listed conference booklet** is scheduled for publication on **15 December 2026**. Cite the proceedings version once the ISBN is available; until then, please cite this repository and the conference presentation.
 
+## Why this repository exists
+
+EPIC A is public and labeled, yet **reusable process-level attack studies on it are still scarce**. Useful notebook baselines exist (classical models in the Mei-style materials; transformer-style scores in the PowerBERT materials linked to Tan et al.), but their splits and metrics do not always match a **run-aware, locked** protocol with **true macro F1**.
+
+This repo is meant to sit next to those resources as an open reference:
+
+- see the exact method and the locked final numbers
+- reuse the protocol in follow-on work
+- cite it when you compare against a process-only EPIC A baseline
+- find mistakes, blind spots (FDIA1 / TDA2), or stronger detectors — and improve on them
+
+In short: the dataset release alone is not enough; the community also needs transparent, checkable process-level results. This study is our contribution toward that baseline.
+
 ---
 
 ## Paper
@@ -135,8 +148,8 @@ Design choices (features, model settings, which runs are final) were fixed on th
 ## Related work / dataset credit
 
 - [Tan et al., SmartGridComm 2024](https://doi.org/10.1109/SmartGridComm60555.2024.10738043) — EPIC A labeled MITM attacks; data: [github.com/smartgridadsc/EPIC_Attack_Datasets](https://github.com/smartgridadsc/EPIC_Attack_Datasets).
+- Mei-style classical notebooks and PowerBERT-reported scores — valuable public touchstones; we re-compare under one locked, run-aware split and true macro F1 (see figures under `docs/figures/`).
 - EPIC testbed literature (iTrust / SUTD and follow-on studies).
-- Classical baselines compared under random vs run-aware splits (Mei-style notebooks context discussed in the paper).
 
 ---
 
