@@ -129,7 +129,7 @@ Optional post-hoc / CI scripts: `07_`, `08_`, `09_`.
 
 Design choices (features, model settings, which runs are final) were fixed on the **development** runs. The seven held-out runs were then scored **once**. We call that a *locked* evaluation: you do not keep retuning after seeing the final numbers.
 
-`frozen_2026-11-08_epica/` is a dated snapshot of that moment (8 November 2026): the scripts and result CSVs used for the paper figures, plus `SHA256.txt` hashes so the reported scores can be checked against those exact files. Later edits under `scripts/` or `src/` do not change what that folder records.
+`frozen_2026-11-08_epica/` is a dated snapshot of that moment (8 November 2026): the scripts and result CSVs used for the paper figures. Later edits under `scripts/` or `src/` do not change what that folder records.
 
 **Locked final runs:** `FDIA1_4`, `FDIA2_4`, `TDA1_5`, `FDIA3_5`, `FDIA4_x17524`, `FDIA4_5`, `TDA2_4`.
 
