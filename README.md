@@ -20,7 +20,7 @@ Replication code and paper materials for the EPIC A study presented at **MEETCON
 | **Proceedings** | ISBN conference booklet (expected **15 December 2026**) |
 | **Keywords** | EPIC A; process-level intrusion detection; false data injection; temporal context; evaluation protocol; macro F1 |
 
-Draft / submitted full text and abstract live under [`docs/paper/`](docs/paper/).
+Paper metadata: [`docs/paper/README.md`](docs/paper/README.md). Full-text sources are held back until the ISBN proceedings booklet is out (expected **15 December 2026**).
 
 ### Suggested citation (pre-ISBN)
 
@@ -41,7 +41,7 @@ After the booklet is online, replace the last lines with the official ISBN / pag
 - **Layered detector** on EPIC A process signals: temporal context (past 10/30 rows in-run), command–measurement consistency checks, and a normal-only PCA reconstruction score, with a classical **Random Forest** as the final classifier.
 - **Locked, run-aware evaluation**: 26 development runs (GroupKFold) + 7 held-out final runs scored once; primary metric **true macro F1**.
 - Frozen snapshot of the final protocol and scores (`frozen_2026-11-08_epica/`).
-- Paper sources (LaTeX / PDF) and key figures.
+- Paper citation metadata and key figures.
 
 **Headline locked-final result (true macro F1):** **0.743** (proposed method), above DT / RF / *k*-NN / LR baselines under the same split. Per-family scores are mixed: strong on FDIA2–4 and TDA1; **FDIA1** and **TDA2** remain blind spots in the process-only view.
 
@@ -57,7 +57,7 @@ scripts/
   20_a_…20_i_…          # run-id build → baselines → method → locked final → posthoc
 outputs/                # CSV results used in the paper
 frozen_2026-11-08_epica/
-docs/paper/             # full text, abstract, bibliography
+docs/paper/             # paper metadata (full text after ISBN release)
 docs/figures/           # paper / talk figures
 data/                   # place EPIC Attack Datasets here (not shipped)
 ```
