@@ -8,7 +8,7 @@ Replication code and paper materials for the EPIC A study presented at **MEETCON
 
 ## Why this repository exists
 
-EPIC A is a public, labeled process dataset (Tan et al., SmartGridComm 2024). Separately, public notebook baselines such as Mei-style classical models and reported PowerBERT-style scores already give helpful starting points. Different studies may use different splits or score definitions, so it can be hard to compare results side by side.
+EPIC A is a public, labeled process dataset (Tan et al., SmartGridComm 2024). Separately, public notebook baselines such as Mei-style classical models and reported [PowerBERT](https://doi.org/10.1109/SmartGridComm52983.2022.9961017)-style scores (Zeng et al., SmartGridComm 2022) already give helpful starting points. Different studies may use different splits or score definitions, so it can be hard to compare results side by side.
 
 This repository adds one more open reference under a single **run-aware, locked** protocol with **true macro F1**:
 
@@ -147,7 +147,7 @@ Design choices (features, model settings, which runs are final) were fixed on th
 ## Related work / dataset credit
 
 - [Tan et al., SmartGridComm 2024](https://doi.org/10.1109/SmartGridComm60555.2024.10738043) — EPIC A labeled MITM attacks; data: [github.com/smartgridadsc/EPIC_Attack_Datasets](https://github.com/smartgridadsc/EPIC_Attack_Datasets).
-- Mei-style classical notebooks and publicly reported PowerBERT-style scores — useful touchstones; we place our comparison under one locked, run-aware split and true macro F1 (see `docs/figures/`). PowerBERT itself is a separate line of work from the Tan et al. dataset paper.
+- Mei-style classical notebooks and publicly reported PowerBERT-style scores — useful touchstones; we place our comparison under one locked, run-aware split and true macro F1 (see `docs/figures/`). PowerBERT: [Zeng et al., SmartGridComm 2022](https://doi.org/10.1109/SmartGridComm52983.2022.9961017) ([code](https://github.com/fridge23/PowerBERT)); separate from the Tan et al. dataset paper.
 - EPIC testbed literature (iTrust / SUTD and follow-on studies).
 
 ---
