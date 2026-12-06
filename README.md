@@ -8,16 +8,16 @@ Replication code and paper materials for the EPIC A study presented at **MEETCON
 
 ## Why this repository exists
 
-EPIC A is public and labeled, yet **reusable process-level attack studies on it are still scarce**. Useful notebook baselines exist (classical models in the Mei-style materials; transformer-style scores in the PowerBERT materials linked to Tan et al.), but their splits and metrics do not always match a **run-aware, locked** protocol with **true macro F1**.
+EPIC A is a public, labeled process dataset. Alongside it, notebook baselines such as the Mei-style classical models and the PowerBERT materials linked to Tan et al. already give the community helpful starting points. Different studies may use different splits or score definitions, so it can be hard to compare results side by side.
 
-This repo is meant to sit next to those resources as an open reference:
+This repository adds one more open reference under a single **run-aware, locked** protocol with **true macro F1**:
 
 - see the exact method and the locked final numbers
 - reuse the protocol in follow-on work
 - cite it when you compare against a process-only EPIC A baseline
-- find mistakes, blind spots (FDIA1 / TDA2), or stronger detectors — and improve on them
+- spot gaps (for example FDIA1 / TDA2) or try stronger detectors — and improve on them
 
-In short: the dataset release alone is not enough; the community also needs transparent, checkable process-level results. This study is our contribution toward that baseline.
+In short: we hope this locked process-level baseline makes EPIC A a little easier to build on and to cite.
 
 ---
 
