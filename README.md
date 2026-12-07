@@ -59,6 +59,36 @@ After the booklet is online, replace the last lines with the official ISBN / pag
 
 ---
 
+## System flow
+
+High-level path from public EPIC A rows to the locked final score:
+
+```mermaid
+flowchart LR
+  A[EPIC A raw CSV<br/>+ per-run files] --> B[01 assign run IDs]
+  B --> C[02 lock split<br/>26 dev / 7 final]
+  C --> D[Features<br/>raw + temporal<br/>+ consistency + PCA score]
+  D --> E[03–05 develop on<br/>dev folds only]
+  E --> F[06 locked final<br/>score once]
+  F --> G[outputs/ + figures]
+  F -.-> H[07–09 post-hoc / CI<br/>optional]
+```
+
+Method side (what goes into the Random Forest):
+
+```mermaid
+flowchart TB
+  R[Process row in a run] --> T[Temporal context<br/>past 10 / 30 rows in-run]
+  R --> C[Consistency evidence<br/>command vs measurement]
+  R --> P[PCA guard score<br/>fit on normal dev only]
+  T --> RF[Random Forest]
+  C --> RF
+  P --> RF
+  RF --> Y[Normal / FDIA / TDA]
+```
+
+---
+
 ## Repository layout
 
 ```text
@@ -66,13 +96,31 @@ src/
   epica.py              # data paths, protocol constants, metrics
   epica_method.py       # feature layers + Guard / PCA score
 scripts/
-  01_…09_…              # run-id build → baselines → method → locked final → posthoc
+  01_…09_…              # pipeline steps (see table below)
+  make_figures_epica.py # paper figures from outputs/
 outputs/                # CSV results used in the paper
 frozen_2026-11-08_epica/  # locked protocol + scores from 2026-11-08
 docs/paper/             # paper metadata (full text after ISBN release)
 docs/figures/           # paper / talk figures
 data/                   # place EPIC Attack Datasets here (not shipped)
 ```
+
+### What each script does
+
+| Script | Role |
+| --- | --- |
+| `01_epica_run_ids.py` | Map every raw CSV row to its run id (needed for run-aware splits). Writes `outputs/epica_run_ids.csv`. |
+| `02_epica_protocol_check.py` | Print the locked split: which runs are final, which folds are development. No training. |
+| `03_epica_baselines_dev.py` | Mei-style classical baselines (DT, RF, *k*-NN, LR) on **development** runs only. |
+| `04_epica_method_dev.py` | Our method on development folds, layer by layer (raw → +context → +evidence → +PCA score). |
+| `05_epica_method_tune.py` | Last development checks (e.g. slow context / persistence). Choices locked here; final still untouched. |
+| `06_epica_final.py` | **Locked final:** train on all development runs, score the seven held-out runs **once**. Writes final CSVs. |
+| `07_epica_posthoc_tda2.py` | Optional post-hoc: why TDA2 on `TDA2_4` was missed. |
+| `08_epica_posthoc_shortcuts.py` | Optional post-hoc: does the model lean on power level or flag-timing shortcuts? |
+| `09_epica_ci.py` | Optional: bootstrap confidence intervals on final predictions. |
+| `make_figures_epica.py` | Rebuild `docs/figures/` charts from the final CSVs (not required for scores). |
+
+Run order for a full reproduce: **01 → 02 → 03 → 04 → 05 → 06**. Steps **07–09** are diagnostics after the lock.
 
 ---
 
@@ -121,7 +169,7 @@ python scripts/05_epica_method_tune.py
 python scripts/06_epica_final.py          # locked final (run once)
 ```
 
-Optional post-hoc / CI scripts: `07_`, `08_`, `09_`.
+Optional post-hoc / CI: `07_`, `08_`, `09_` (see table above). Figures: `python scripts/make_figures_epica.py`.
 
 ---
 
