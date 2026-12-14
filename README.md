@@ -42,8 +42,9 @@ Temporal context, consistency evidence, and a locked evaluation. In MEETCON-X �
 5th International Scientific Research Congress Proceedings Book
 (ISBN 979-8-89695-647-1, pp. 815–821). Ankara, Türkiye, 2–4 December 2026.
 PDF: https://415bec9c-ba1a-490e-bde8-58595d6b5ae4.filesusr.com/ugd/614b1f_9f6d10d1b6554f529fa79ee74e7e861c.pdf
-Code: https://github.com/syigitesedoglu/EPIC-A-Process-IDS
 ```
+
+Replication code for this paper is in this repository (optional to cite separately).
 
 ---
 
