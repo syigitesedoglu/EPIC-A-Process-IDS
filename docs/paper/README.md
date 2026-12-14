@@ -6,6 +6,7 @@
 
 **Venue.** MEETCON-X — 5th International Scientific Research Congress, 2–4 December 2026, Ankara / online.
 
-**Proceedings.** Full text prepared for the conference booklet. An **ISBN-listed proceedings volume** is expected on **15 December 2026**.
+**Proceedings.** Published in the ISBN-listed congress booklet:
+**ISBN 979-8-89695-647-1**, pp. **815–821**.
 
-LaTeX / PDF sources are not published in this repository yet; they will be added after the booklet is released (or on request). Use the repository root README for the pre-ISBN citation.
+LaTeX / standalone PDF sources are not mirrored in this repository by default (the official text is in the proceedings book). Use the repository root README for the recommended citation and for the replication code.

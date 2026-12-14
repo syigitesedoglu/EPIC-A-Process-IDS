@@ -4,7 +4,7 @@
 
 Replication code and paper materials for the EPIC A study presented at **MEETCON-X** (5th International Scientific Research Congress, 2–4 December 2026, Ankara).
 
-> **Publication status.** The full text has been prepared and submitted for the conference proceedings. An **ISBN-listed conference booklet** is scheduled for publication on **15 December 2026**. Cite the proceedings version once the ISBN is available; until then, please cite this repository and the conference presentation.
+> **Publication status.** The full text is published in the **ISBN-listed MEETCON-X proceedings booklet** (**ISBN 979-8-89695-647-1**, pp. **815–821**). Please cite the proceedings version below (and this repository for the code).
 
 ## Why this repository exists
 
@@ -29,22 +29,20 @@ In short: we hope this locked process-level baseline makes EPIC A a little easie
 | **Affiliation** | Istanbul University-Cerrahpaşa, Department of Computer Engineering |
 | **Venue** | MEETCON-X — 5th International Scientific Research Congress |
 | **Dates** | 2–4 December 2026 |
-| **Proceedings** | ISBN conference booklet (expected **15 December 2026**) |
+| **Proceedings** | MEETCON-X Congress Book / Proceedings — **ISBN 979-8-89695-647-1**, pp. **815–821** |
 | **Keywords** | EPIC A; process-level intrusion detection; false data injection; temporal context; evaluation protocol; macro F1 |
 
-Paper metadata: [`docs/paper/README.md`](docs/paper/README.md). Full-text sources are held back until the ISBN proceedings booklet is out (expected **15 December 2026**).
+Paper metadata: [`docs/paper/README.md`](docs/paper/README.md).
 
-### Suggested citation (pre-ISBN)
+### Suggested citation
 
 ```text
 Esedoğlu, S. Y., & Yağcı, M. Y. (2026). Process-level intrusion detection on EPIC A:
-Temporal context, consistency evidence, and a locked evaluation. Paper presented at
-MEETCON-X (5th International Scientific Research Congress), 2–4 December 2026,
-Ankara, Türkiye. Proceedings with ISBN forthcoming (15 December 2026).
+Temporal context, consistency evidence, and a locked evaluation. In MEETCON-X —
+5th International Scientific Research Congress Proceedings Book
+(ISBN 979-8-89695-647-1, pp. 815–821). Ankara, Türkiye, 2–4 December 2026.
 Code: https://github.com/syigitesedoglu/EPIC-A-Process-IDS
 ```
-
-After the booklet is online, replace the last lines with the official ISBN / page range.
 
 ---
 
@@ -100,7 +98,7 @@ scripts/
   make_figures_epica.py # paper figures from outputs/
 outputs/                # CSV results used in the paper
 frozen_2026-11-08_epica/  # locked protocol + scores from 2026-11-08
-docs/paper/             # paper metadata (full text after ISBN release)
+docs/paper/             # paper metadata / citation for the ISBN proceedings
 docs/figures/           # paper / talk figures
 data/                   # place EPIC Attack Datasets here (not shipped)
 ```
@@ -204,7 +202,7 @@ Design choices (features, model settings, which runs are final) were fixed on th
 
 This repository’s code and documentation are © 2026 Selçuk Yiğit Esedoğlu and Mehmet Yavuz Yağcı, released under the [MIT License](LICENSE).
 
-If you use this work, please cite our MEETCON-X paper / proceedings (ISBN booklet expected 15 December 2026; see citation block above).
+If you use this work, please cite the MEETCON-X proceedings version (**ISBN 979-8-89695-647-1**, pp. 815–821; see citation block above).
 
 ## Contact
 
