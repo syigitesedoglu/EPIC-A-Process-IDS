@@ -6,7 +6,7 @@ EVALUATION**
 
 Replication code and paper materials for the EPIC A study presented at **MEETCON-X** (5th International Scientific Research Congress, 2–4 December 2026, Ankara).
 
-> **Publication status.** The full text is published in the **ISBN-listed MEETCON-X proceedings booklet** (**ISBN 979-8-89695-647-1**, pp. **815–821**). PDF: [MEETCON-X Congress Book](https://415bec9c-ba1a-490e-bde8-58595d6b5ae4.filesusr.com/ugd/614b1f_9f6d10d1b6554f529fa79ee74e7e861c.pdf). Please cite the proceedings version below (and this repository for the code).
+> **Publication status.** The full text is published in the **ISBN-listed MEETCON-X proceedings booklet** (**ISBN 979-8-89695-647-1**, pp. **815–821**). PDF: [MEETCON-X Congress Book](https://415bec9c-ba1a-490e-bde8-58595d6b5ae4.filesusr.com/ugd/614b1f_9f6d10d1b6554f529fa79ee74e7e861c.pdf). Please cite the proceedings version below.
 
 ## Why this repository exists
 
