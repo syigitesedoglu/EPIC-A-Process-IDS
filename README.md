@@ -4,7 +4,7 @@
 
 Replication code and paper materials for the EPIC A study presented at **MEETCON-X** (5th International Scientific Research Congress, 2–4 December 2026, Ankara).
 
-> **Publication status.** The full text is published in the **ISBN-listed MEETCON-X proceedings booklet** (**ISBN 979-8-89695-647-1**, pp. **815–821**). Please cite the proceedings version below (and this repository for the code).
+> **Publication status.** The full text is published in the **ISBN-listed MEETCON-X proceedings booklet** (**ISBN 979-8-89695-647-1**, pp. **815–821**). PDF: [MEETCON-X Congress Book](https://415bec9c-ba1a-490e-bde8-58595d6b5ae4.filesusr.com/ugd/614b1f_9f6d10d1b6554f529fa79ee74e7e861c.pdf). Please cite the proceedings version below (and this repository for the code).
 
 ## Why this repository exists
 
@@ -29,7 +29,7 @@ In short: we hope this locked process-level baseline makes EPIC A a little easie
 | **Affiliation** | Istanbul University-Cerrahpaşa, Department of Computer Engineering |
 | **Venue** | MEETCON-X — 5th International Scientific Research Congress |
 | **Dates** | 2–4 December 2026 |
-| **Proceedings** | MEETCON-X Congress Book / Proceedings — **ISBN 979-8-89695-647-1**, pp. **815–821** |
+| **Proceedings** | MEETCON-X Congress Book / Proceedings — **ISBN 979-8-89695-647-1**, pp. **815–821** ([PDF](https://415bec9c-ba1a-490e-bde8-58595d6b5ae4.filesusr.com/ugd/614b1f_9f6d10d1b6554f529fa79ee74e7e861c.pdf)) |
 | **Keywords** | EPIC A; process-level intrusion detection; false data injection; temporal context; evaluation protocol; macro F1 |
 
 Paper metadata: [`docs/paper/README.md`](docs/paper/README.md).
@@ -41,6 +41,7 @@ Esedoğlu, S. Y., & Yağcı, M. Y. (2026). Process-level intrusion detection on 
 Temporal context, consistency evidence, and a locked evaluation. In MEETCON-X —
 5th International Scientific Research Congress Proceedings Book
 (ISBN 979-8-89695-647-1, pp. 815–821). Ankara, Türkiye, 2–4 December 2026.
+PDF: https://415bec9c-ba1a-490e-bde8-58595d6b5ae4.filesusr.com/ugd/614b1f_9f6d10d1b6554f529fa79ee74e7e861c.pdf
 Code: https://github.com/syigitesedoglu/EPIC-A-Process-IDS
 ```
 
