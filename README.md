@@ -1,6 +1,8 @@
 # Process-Level Intrusion Detection on EPIC A
 
-**Temporal Context, Consistency Evidence, and a Locked Evaluation**
+**PROCESS-LEVEL INTRUSION DETECTION ON EPIC A:
+TEMPORAL CONTEXT, CONSISTENCY EVIDENCE, AND A LOCKED
+EVALUATION**
 
 Replication code and paper materials for the EPIC A study presented at **MEETCON-X** (5th International Scientific Research Congress, 2–4 December 2026, Ankara).
 
